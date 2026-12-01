@@ -17,7 +17,7 @@ public class BulletinApi {
     public void registerRoutes(Javalin app) {
 
         // GET all bulletins
-        app.get("/bulletins", ctx -> {
+        app.get("/api/bulletins", ctx -> {
             var bulletins = bulletinDAO.getAll()
                     .stream()
                     .map(BulletinDTO::new)
@@ -27,7 +27,7 @@ public class BulletinApi {
         });
 
         // GET bulletin by ID
-        app.get("/bulletins/{id}", ctx -> {
+        app.get("/api/bulletins/{id}", ctx -> {
             Long id = Long.parseLong(ctx.pathParam("id"));
 
             Bulletin bulletin = bulletinDAO.getById(id);
@@ -41,7 +41,7 @@ public class BulletinApi {
         });
 
         // CREATE a new bulletin
-        app.post("/bulletins", ctx -> {
+        app.post("/api/bulletins", ctx -> {
             Bulletin bulletin = ctx.bodyAsClass(Bulletin.class);
 
             bulletinDAO.save(bulletin);
@@ -51,7 +51,7 @@ public class BulletinApi {
         });
 
         // UPDATE an existing bulletin
-        app.put("/bulletins/{id}", ctx -> {
+        app.put("/api/bulletins/{id}", ctx -> {
             Long id = Long.parseLong(ctx.pathParam("id"));
 
             Bulletin existingBulletin = bulletinDAO.getById(id);
@@ -77,7 +77,7 @@ public class BulletinApi {
         });
 
         // DELETE a bulletin
-        app.delete("/bulletins/{id}", ctx -> {
+        app.delete("/api/bulletins/{id}", ctx -> {
             Long id = Long.parseLong(ctx.pathParam("id"));
 
             Bulletin bulletin = bulletinDAO.getById(id);

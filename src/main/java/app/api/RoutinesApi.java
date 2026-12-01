@@ -17,7 +17,7 @@ public class RoutinesApi {
     public void registerRoutes(Javalin app) {
 
         // GET all routines
-        app.get("/routines", ctx -> {
+        app.get("/api/routines", ctx -> {
             var routines = routinesDAO.getAll()
                     .stream()
                     .map(RoutinesDTO::new)
@@ -26,7 +26,7 @@ public class RoutinesApi {
             ctx.json(routines);
         });
 
-        app.get("/routines/{id}", ctx -> {
+        app.get("/api/routines/{id}", ctx -> {
             Long id = Long.parseLong(ctx.pathParam("id"));
 
             Routines routine = routinesDAO.getById(id);
@@ -39,7 +39,7 @@ public class RoutinesApi {
             ctx.json(new RoutinesDTO(routine));
         });
 
-        app.post("/routines", ctx -> {
+        app.post("/api/routines", ctx -> {
             Routines routine = ctx.bodyAsClass(Routines.class);
 
             routinesDAO.save(routine);
@@ -48,7 +48,7 @@ public class RoutinesApi {
             ctx.json(new RoutinesDTO(routine));
         });
 
-        app.put("/routines/{id}", ctx -> {
+        app.put("/api/routines/{id}", ctx -> {
             Long id = Long.parseLong(ctx.pathParam("id"));
 
             Routines existingRoutine = routinesDAO.getById(id);
@@ -73,7 +73,7 @@ public class RoutinesApi {
             ctx.json(new RoutinesDTO(savedRoutine));
         });
 
-        app.delete("/routines/{id}", ctx -> {
+        app.delete("/api/routines/{id}", ctx -> {
             Long id = Long.parseLong(ctx.pathParam("id"));
 
             Routines routine = routinesDAO.getById(id);
