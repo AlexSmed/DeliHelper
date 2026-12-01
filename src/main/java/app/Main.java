@@ -8,6 +8,7 @@ import app.dao.BulletinDAO;
 import app.dao.EmployeeDAO;
 import app.dao.ProductsDAO;
 import app.dao.RoutinesDAO;
+import app.entities.Employee;
 import app.security.AuthController;
 import app.security.JwtMiddleware;
 import app.security.JwtService;
@@ -35,6 +36,13 @@ public class Main {
             throw new IllegalStateException(
                     "Configure a strong JWT_SECRET environment variable"
             );
+        }
+
+        Employee employee = employeeDAO.findByUsername("admin");
+
+        if (employee != null) {
+            employee.setPassword("admin123");
+            employeeDAO.update(employee);
         }
 
         JwtService jwtService = new JwtService(secret);

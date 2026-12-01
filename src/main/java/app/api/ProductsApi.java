@@ -20,14 +20,23 @@ public class ProductsApi {
 
     public void registerRoutes(Javalin app) {
 
-        app.get("/api/products", ctx -> {
-            var products = productsDAO.getAll()
-                    .stream()
-                    .map(ProductDTO::new)
-                    .toList();
 
-            ctx.json(products);
-        });
+            System.out.println("Registering Products API");
+
+            app.get("/api/products", ctx -> {
+
+                System.out.println("Products endpoint called");
+
+                var products = productsDAO.getAll()
+                        .stream()
+                        .map(ProductDTO::new)
+                        .toList();
+
+                ctx.json(products);
+            });
+
+            // Keep your remaining endpoints here
+
 
         app.get("/api/products/{id}", ctx -> {
             Long id = Long.parseLong(ctx.pathParam("id"));
@@ -45,7 +54,7 @@ public class ProductsApi {
             ctx.json(new ProductDTO(product));
         });
 
-        app.post("/api/products", ctx -> {
+        app.post("api/products", ctx -> {
             if (!JwtMiddleware.isAdmin(ctx)) {
                 ctx.status(403).json(
                         Map.of("error", "Administrator access required")

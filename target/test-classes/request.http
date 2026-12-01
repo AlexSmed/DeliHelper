@@ -1,9 +1,9 @@
 ### Get all products
-GET http://localhost:7000/products
+GET http://localhost:7070/products
 Accept: application/json
 
 ### Create products
-POST http://localhost:7000/products
+POST http://localhost:7070/products
 Content-Type: application/json
 
 {
