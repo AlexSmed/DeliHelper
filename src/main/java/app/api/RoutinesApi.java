@@ -5,6 +5,8 @@ import app.dao.RoutinesDAO;
 import app.dto.RoutinesDTO;
 import app.entities.Routines;
 import io.javalin.Javalin;
+import app.security.JwtMiddleware;
+import java.util.Map;
 
 public class RoutinesApi {
 
@@ -18,7 +20,8 @@ public class RoutinesApi {
 
         // GET all routines
         app.get("/api/routines", ctx -> {
-            var routines = routinesDAO.getAll()
+            int storeId = ctx.attribute("storeId");
+            var routines = routinesDAO.getAllByStoreId(storeId)
                     .stream()
                     .map(RoutinesDTO::new)
                     .toList();
@@ -27,9 +30,10 @@ public class RoutinesApi {
         });
 
         app.get("/api/routines/{id}", ctx -> {
+            int storeId = ctx.attribute("storeId");
             Long id = Long.parseLong(ctx.pathParam("id"));
 
-            Routines routine = routinesDAO.getById(id);
+            Routines routine = routinesDAO.getByIdAndStoreId(id, storeId);
 
             if (routine == null) {
                 ctx.status(404);
@@ -40,7 +44,14 @@ public class RoutinesApi {
         });
 
         app.post("/api/routines", ctx -> {
+            int storeId = ctx.attribute("storeId");
+            if (!JwtMiddleware.isAdmin(ctx)) {
+                ctx.status(403).json(Map.of("error", "Administrator access required"));
+                return;
+            }
             Routines routine = ctx.bodyAsClass(Routines.class);
+            routine.setStore_id(storeId);
+            routine.setId(0);
 
             routinesDAO.save(routine);
 
@@ -49,9 +60,14 @@ public class RoutinesApi {
         });
 
         app.put("/api/routines/{id}", ctx -> {
+            int storeId = ctx.attribute("storeId");
+            if (!JwtMiddleware.isAdmin(ctx)) {
+                ctx.status(403).json(Map.of("error", "Administrator access required"));
+                return;
+            }
             Long id = Long.parseLong(ctx.pathParam("id"));
 
-            Routines existingRoutine = routinesDAO.getById(id);
+            Routines existingRoutine = routinesDAO.getByIdAndStoreId(id, storeId);
 
             if (existingRoutine == null) {
                 ctx.status(404);
@@ -64,8 +80,6 @@ public class RoutinesApi {
             existingRoutine.setTitle(updatedRoutine.getTitle());
             existingRoutine.setDescription(
                     updatedRoutine.getDescription());
-            existingRoutine.setStore_id(
-                    updatedRoutine.getStore_id());
 
             Routines savedRoutine =
                     routinesDAO.update(existingRoutine);
@@ -74,16 +88,24 @@ public class RoutinesApi {
         });
 
         app.delete("/api/routines/{id}", ctx -> {
+            int storeId = ctx.attribute("storeId");
+            if (!JwtMiddleware.isAdmin(ctx)) {
+                ctx.status(403).json(Map.of("error", "Administrator access required"));
+                return;
+            }
             Long id = Long.parseLong(ctx.pathParam("id"));
 
-            Routines routine = routinesDAO.getById(id);
+            Routines routine = routinesDAO.getByIdAndStoreId(id, storeId);
 
             if (routine == null) {
                 ctx.status(404);
                 return;
             }
 
-            routinesDAO.delete(id);
+            if (!routinesDAO.deleteByIdAndStoreId(id, storeId)) {
+                ctx.status(404);
+                return;
+            }
 
             ctx.status(204);
         });

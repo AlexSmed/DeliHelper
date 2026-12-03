@@ -3,6 +3,9 @@ package app;
 import app.api.BulletinApi;
 import app.api.ProductsApi;
 import app.api.RoutinesApi;
+import app.api.AllergyApi;
+import app.entities.Employee;
+import service.AllergyChecker;
 import app.config.HibernateConfig;
 import app.dao.BulletinDAO;
 import app.dao.EmployeeDAO;
@@ -26,7 +29,16 @@ public class Main {
                 HibernateConfig.getEntityManagerFactory();
 
         Javalin app = Javalin.create(config -> {
-            config.staticFiles.add("/public");
+            config.bundledPlugins.enableCors(cors ->
+                    cors.addRule(rule -> {
+                        rule.allowHost(
+                                "http://localhost:5173",
+                                "https://delihelper.krammegruppe.dk"
+                        );
+                    })
+            );
+
+            config.bundledPlugins.enableHttpAllowedMethodsOnRoutes();
         });
 
         EmployeeDAO employeeDAO = new EmployeeDAO();
@@ -71,6 +83,14 @@ public class Main {
         // Bulletin routes
         BulletinDAO bulletinDAO = new BulletinDAO(emf);
         new BulletinApi(bulletinDAO).registerRoutes(app);
+
+        AllergyChecker allergyChecker = new AllergyChecker();
+
+        new AllergyApi(allergyChecker).registerRoutes(app);
+
+        app.events(event -> {
+            event.serverStopped(allergyChecker::close);
+        });
 
         app.start(port);
 

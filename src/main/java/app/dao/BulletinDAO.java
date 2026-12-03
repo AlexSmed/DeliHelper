@@ -32,6 +32,39 @@ public class BulletinDAO {
         }
     }
 
+    public List<Bulletin> getAllByStoreId(int storeId) {
+        try (EntityManager em = emf.createEntityManager()) {
+            return em.createQuery(
+                    "SELECT b FROM Bulletin b WHERE b.store_id = :storeId",
+                    Bulletin.class
+            ).setParameter("storeId", storeId).getResultList();
+        }
+    }
+
+    public Bulletin getByIdAndStoreId(long id, int storeId) {
+        try (EntityManager em = emf.createEntityManager()) {
+            return em.createQuery(
+                    "SELECT b FROM Bulletin b WHERE b.id = :id AND b.store_id = :storeId",
+                    Bulletin.class
+            ).setParameter("id", id)
+             .setParameter("storeId", storeId)
+             .getResultStream().findFirst().orElse(null);
+        }
+    }
+
+    public boolean deleteByIdAndStoreId(long id, int storeId) {
+        try (EntityManager em = emf.createEntityManager()) {
+            em.getTransaction().begin();
+            int deleted = em.createQuery(
+                    "DELETE FROM Bulletin b WHERE b.id = :id AND b.store_id = :storeId"
+            ).setParameter("id", id)
+             .setParameter("storeId", storeId)
+             .executeUpdate();
+            em.getTransaction().commit();
+            return deleted > 0;
+        }
+    }
+
     public List<Bulletin> getAll() {
         try (EntityManager em = emf.createEntityManager()) {
             return em.createQuery(
@@ -64,7 +97,7 @@ public class BulletinDAO {
         try (EntityManager em = emf.createEntityManager()) {
             em.getTransaction().begin();
 
-            Products product = em.find(Products.class, id);
+            Bulletin product = em.find(Bulletin.class, id);
 
             if (product != null) {
                 em.remove(product);

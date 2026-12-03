@@ -49,10 +49,12 @@ public class JwtMiddleware {
                         Integer.parseInt(jwt.getSubject())
                 );
 
-                ctx.attribute(
-                        "storeId",
-                        jwt.getClaim("store_id").asInt()
-                );
+                Integer storeId = jwt.getClaim("store_id").asInt();
+                if (storeId == null || storeId <= 0) {
+                    reject(ctx, 403, "No valid store assigned");
+                    return;
+                }
+                ctx.attribute("storeId", storeId);
 
                 ctx.attribute(
                         "roles",

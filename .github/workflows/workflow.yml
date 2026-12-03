@@ -51,6 +51,8 @@ jobs:
         run: test -f target/app.jar
 
       - name: Start API
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           nohup java -jar target/app.jar > /tmp/delihelper.log 2>&1 &
           echo $! > /tmp/delihelper.pid
