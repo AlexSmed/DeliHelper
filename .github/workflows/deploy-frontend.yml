@@ -29,11 +29,11 @@ jobs:
           package-manager-cache: false
 
       - name: Install dependencies
-        working-directory: frontend
+        working-directory: basic-frontend
         run: npm ci
 
       - name: Build React frontend
-        working-directory: frontend
+        working-directory: basic-frontend
         run: npm run build
 
       - name: Set up SSH agent
@@ -51,5 +51,5 @@ jobs:
 
           rsync -avz --delete \
             -e "ssh -o StrictHostKeyChecking=no" \
-            ./frontend/dist/ \
+            ./basic-frontend/dist/ \
             "$SSH_USER@$DO_DROPLET_IP:$REMOTE_PATH"
