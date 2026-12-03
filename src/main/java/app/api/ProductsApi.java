@@ -27,8 +27,22 @@ public class ProductsApi {
                     .map(ProductDTO::new)
                     .toList();
 
-            ctx.json(products);
-        });
+            System.out.println("Registering Products API");
+
+            app.get("/api/products", ctx -> {
+
+                System.out.println("Products endpoint called");
+
+                var products = productsDAO.getAll()
+                        .stream()
+                        .map(ProductDTO::new)
+                        .toList();
+
+                ctx.json(products);
+            });
+
+            // Keep your remaining endpoints here
+
 
         app.get("/api/products/{id}", ctx -> {
             int storeId = ctx.attribute("storeId");
