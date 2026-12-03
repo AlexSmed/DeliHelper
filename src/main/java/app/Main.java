@@ -29,7 +29,16 @@ public class Main {
                 HibernateConfig.getEntityManagerFactory();
 
         Javalin app = Javalin.create(config -> {
-            config.staticFiles.add("/public");
+            config.bundledPlugins.enableCors(cors ->
+                    cors.addRule(rule -> {
+                        rule.allowHost(
+                                "http://localhost:5173",
+                                "https://delihelper.krammegruppe.dk"
+                        );
+                    })
+            );
+
+            config.bundledPlugins.enableHttpAllowedMethodsOnRoutes();
         });
 
         EmployeeDAO employeeDAO = new EmployeeDAO();

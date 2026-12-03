@@ -1,5 +1,6 @@
 
 import { useState, useEffect } from "react";
+import { BASE_URL } from "../api.js";
 
 export default function AllergyChecker({ token }) {
 
@@ -52,7 +53,7 @@ export default function AllergyChecker({ token }) {
         formData.append("image", image);
 
         try {
-            const response = await fetch("/api/allergy/check", {
+            const response = await fetch(`${BASE_URL}/api/allergy/check`, {
                 method: "POST",
                 headers: {
                     Authorization: `Bearer ${token}`

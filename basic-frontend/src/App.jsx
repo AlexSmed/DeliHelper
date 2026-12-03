@@ -39,7 +39,7 @@ export default function App() {
     let path = "/api/products";
 
     if (page === "Routines") {
-        path = `/api/routines?store_id=${encodeURIComponent(user?.store_id)}`;
+        path = "/api/routines";
     } else if (page === "Bulletins") {
         path = "/api/bulletins";
     }
