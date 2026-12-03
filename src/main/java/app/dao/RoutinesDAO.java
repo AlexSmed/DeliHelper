@@ -26,6 +26,39 @@ public class RoutinesDAO {
         em.close();
         return routines;
     }
+    public List<Routines> getAllByStoreId(int storeId) {
+        try (EntityManager em = emf.createEntityManager()) {
+            return em.createQuery(
+                    "SELECT r FROM Routines r WHERE r.store_id = :storeId",
+                    Routines.class
+            ).setParameter("storeId", storeId).getResultList();
+        }
+    }
+
+    public Routines getByIdAndStoreId(long id, int storeId) {
+        try (EntityManager em = emf.createEntityManager()) {
+            return em.createQuery(
+                    "SELECT r FROM Routines r WHERE r.id = :id AND r.store_id = :storeId",
+                    Routines.class
+            ).setParameter("id", id)
+             .setParameter("storeId", storeId)
+             .getResultStream().findFirst().orElse(null);
+        }
+    }
+
+    public boolean deleteByIdAndStoreId(long id, int storeId) {
+        try (EntityManager em = emf.createEntityManager()) {
+            em.getTransaction().begin();
+            int deleted = em.createQuery(
+                    "DELETE FROM Routines r WHERE r.id = :id AND r.store_id = :storeId"
+            ).setParameter("id", id)
+             .setParameter("storeId", storeId)
+             .executeUpdate();
+            em.getTransaction().commit();
+            return deleted > 0;
+        }
+    }
+
     public List<Routines> getAll() {
         try (EntityManager em = emf.createEntityManager()) {
             return em.createQuery(

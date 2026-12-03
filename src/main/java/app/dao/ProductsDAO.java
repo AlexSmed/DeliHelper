@@ -60,6 +60,39 @@ public class ProductsDAO {
         }
     }
 
+    public List<Products> getAllByStoreId(int storeId) {
+        try (EntityManager em = emf.createEntityManager()) {
+            return em.createQuery(
+                    "SELECT p FROM Products p WHERE p.store_id = :storeId",
+                    Products.class
+            ).setParameter("storeId", storeId).getResultList();
+        }
+    }
+
+    public Products getByIdAndStoreId(long id, int storeId) {
+        try (EntityManager em = emf.createEntityManager()) {
+            return em.createQuery(
+                    "SELECT p FROM Products p WHERE p.id = :id AND p.store_id = :storeId",
+                    Products.class
+            ).setParameter("id", id)
+             .setParameter("storeId", storeId)
+             .getResultStream().findFirst().orElse(null);
+        }
+    }
+
+    public boolean deleteByIdAndStoreId(long id, int storeId) {
+        try (EntityManager em = emf.createEntityManager()) {
+            em.getTransaction().begin();
+            int deleted = em.createQuery(
+                    "DELETE FROM Products p WHERE p.id = :id AND p.store_id = :storeId"
+            ).setParameter("id", id)
+             .setParameter("storeId", storeId)
+             .executeUpdate();
+            em.getTransaction().commit();
+            return deleted > 0;
+        }
+    }
+
     public List<Products> getAll() {
         try (EntityManager em = emf.createEntityManager()) {
             return em.createQuery(

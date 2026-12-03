@@ -1,0 +1,110 @@
+
+import React from "react";
+
+export default function ItemList({
+    items,
+    page,
+    search,
+    selectedCategory = "",
+    onSelect
+}) {
+    const filteredItems = items.filter(item => {
+
+        const searchableText = [
+            item.name,
+            item.title,
+            item.category,
+            item.plu
+        ].join(" ").toLowerCase();
+
+        const matchesSearch = searchableText.includes(
+            search.toLowerCase()
+        );
+
+        const matchesCategory =
+            page !== "Recipes" ||
+            selectedCategory === "" ||
+            item.category === selectedCategory;
+
+        return matchesSearch && matchesCategory;
+    });
+
+    if (filteredItems.length === 0) {
+        return <p>No matching {page.toLowerCase()} found.</p>;
+    }
+
+    return (
+        <div className={page === "Recipes" ? "products-grid" : "info-grid"}>
+
+            {filteredItems.map(item => (
+                <article
+                    key={item.id}
+                    className={page === "Recipes" ? "product-card" : "info-card"}
+                >
+
+                    {page === "Recipes" ? (
+                        <>
+                            <div className="product-visual">
+                                {item.picture ? (
+                                    <img
+                                        src={item.picture}
+                                        alt={item.name}
+                                    />
+                                ) : (
+                                    <span aria-hidden="true">🥗</span>
+                                )}
+                            </div>
+
+                            <div className="product-info">
+                                <span className="product-category">
+                                    {item.category}
+                                </span>
+
+                                <h2>{item.name}</h2>
+
+                                <p>PLU: {item.plu}</p>
+
+                                <div className="product-footer">
+                                    <strong>{item.price}</strong>
+
+                                    <button onClick={() => onSelect(item)}>
+                                        Recipe details ↗
+                                    </button>
+                                </div>
+                            </div>
+                        </>
+                    ) : (
+                        <>
+                            {item.picture && (
+                                <img
+                                    className="info-image"
+                                    src={item.picture}
+                                    alt={item.title}
+                                />
+                            )}
+
+                            <div className="info-heading">
+                                <span
+                                    className="round-icon"
+                                    aria-hidden="true"
+                                >
+                                    {page === "Routines" ? "☷" : "▤"}
+                                </span>
+
+                                <h2>{item.title || item.name}</h2>
+                            </div>
+
+                            <p>{item.description}</p>
+
+                            {page === "Bulletins" && (
+                                <small>{item.date}</small>
+                            )}
+                        </>
+                    )}
+
+                </article>
+            ))}
+
+        </div>
+    );
+}

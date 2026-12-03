@@ -17,13 +17,13 @@ public class AllergyChecker {
         this.client = new Client();
     }
 
-    public String checkImage(String imagePath) throws Exception {
+    public String checkImage(byte[] imageBytes, String mimeType) throws Exception {
 
         Content systemInstruction = Content.fromParts(
                 Part.fromText(
                         "You are an expert allergy safety assistant. " +
                                 "Analyze the provided image or text of food ingredients. " +
-                                "Check specifically for these allergens: PEANUTS, GLUTEN, DAIRY, SHELLFISH. " +
+                                "Check for all possible allergies " +
                                 "Return your answer strictly as JSON with these fields: " +
                                 "\"containsAllergen\" (boolean), " +
                                 "\"foundAllergens\" (array of strings), " +
@@ -37,11 +37,9 @@ public class AllergyChecker {
                         .responseMimeType("application/json")
                         .build();
 
-        Path path = Path.of(imagePath);
-        byte[] imageBytes = Files.readAllBytes(path);
 
         Content content = Content.fromParts(
-                Part.fromBytes(imageBytes, "image/jpeg"),
+                Part.fromBytes(imageBytes, mimeType),
                 Part.fromText(
                         "Does this product contain any of my allergens?"
                 )
