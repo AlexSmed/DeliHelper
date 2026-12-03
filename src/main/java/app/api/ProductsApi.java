@@ -20,30 +20,23 @@ public class ProductsApi {
 
     public void registerRoutes(Javalin app) {
 
+        System.out.println("Registering Products API");
+
+        // GET all products belonging to the user's store
         app.get("/api/products", ctx -> {
             int storeId = ctx.attribute("storeId");
+
+            System.out.println("Products endpoint called");
+
             var products = productsDAO.getAllByStoreId(storeId)
                     .stream()
                     .map(ProductDTO::new)
                     .toList();
 
-            System.out.println("Registering Products API");
+            ctx.json(products);
+        });
 
-            app.get("/api/products", ctx -> {
-
-                System.out.println("Products endpoint called");
-
-                var products = productsDAO.getAll()
-                        .stream()
-                        .map(ProductDTO::new)
-                        .toList();
-
-                ctx.json(products);
-            });
-
-            // Keep your remaining endpoints here
-
-
+        // GET a specific product belonging to the user's store
         app.get("/api/products/{id}", ctx -> {
             int storeId = ctx.attribute("storeId");
             Long id = Long.parseLong(ctx.pathParam("id"));
@@ -61,8 +54,10 @@ public class ProductsApi {
             ctx.json(new ProductDTO(product));
         });
 
+        // POST a new product (admin only)
         app.post("/api/products", ctx -> {
             int storeId = ctx.attribute("storeId");
+
             if (!JwtMiddleware.isAdmin(ctx)) {
                 ctx.status(403).json(
                         Map.of("error", "Administrator access required")
@@ -71,6 +66,7 @@ public class ProductsApi {
             }
 
             Products product = ctx.bodyAsClass(Products.class);
+
             product.setStore_id(storeId);
             product.setId(0);
 
@@ -80,8 +76,10 @@ public class ProductsApi {
             ctx.json(new ProductDTO(product));
         });
 
+        // PUT an existing product (admin only)
         app.put("/api/products/{id}", ctx -> {
             int storeId = ctx.attribute("storeId");
+
             if (!JwtMiddleware.isAdmin(ctx)) {
                 ctx.status(403).json(
                         Map.of("error", "Administrator access required")
@@ -91,7 +89,8 @@ public class ProductsApi {
 
             Long id = Long.parseLong(ctx.pathParam("id"));
 
-            Products existingProduct = productsDAO.getByIdAndStoreId(id, storeId);
+            Products existingProduct =
+                    productsDAO.getByIdAndStoreId(id, storeId);
 
             if (existingProduct == null) {
                 ctx.status(404);
@@ -111,7 +110,6 @@ public class ProductsApi {
             existingProduct.setPrice(updatedProduct.getPrice());
             existingProduct.setAllergies(updatedProduct.getAllergies());
             existingProduct.setCategory(updatedProduct.getCategory());
-
             existingProduct.setLastUse(updatedProduct.getLastUse());
             existingProduct.setPlu(updatedProduct.getPlu());
 
@@ -121,8 +119,10 @@ public class ProductsApi {
             ctx.json(new ProductDTO(savedProduct));
         });
 
+        // DELETE an existing product (admin only)
         app.delete("/api/products/{id}", ctx -> {
             int storeId = ctx.attribute("storeId");
+
             if (!JwtMiddleware.isAdmin(ctx)) {
                 ctx.status(403).json(
                         Map.of("error", "Administrator access required")
@@ -132,7 +132,8 @@ public class ProductsApi {
 
             Long id = Long.parseLong(ctx.pathParam("id"));
 
-            Products product = productsDAO.getByIdAndStoreId(id, storeId);
+            Products product =
+                    productsDAO.getByIdAndStoreId(id, storeId);
 
             if (product == null) {
                 ctx.status(404);
