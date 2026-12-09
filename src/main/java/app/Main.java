@@ -64,6 +64,7 @@ public class Main {
                 new AuthController(employeeDAO, jwtService);
 
         app.post("/api/auth/login", authController::login);
+        app.post("/api/auth/register", authController::register);
 
         app.get("/api/auth/healthcheck", ctx -> {
             ctx.status(200).result("OK");

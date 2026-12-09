@@ -1,10 +1,14 @@
 import React, { useState } from "react";
+import Register from "./Register.jsx";
 import { request } from "../api.js";
 
 export default function Login({ onLogin }) {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
+
+    const [registering, setRegistering] = useState(false);
+    const [success, setSuccess] = useState("");
 
     async function submit(event) {
         event.preventDefault();
@@ -22,6 +26,8 @@ export default function Login({ onLogin }) {
             setError(error.message);
         }
     }
+
+    if (registering) return <Register onBack={() => setRegistering(false)} onCreated={() => { setRegistering(false); setError(""); setSuccess("Account created. You can now log in."); }} />;
 
     return (
         <main className="login-card">
@@ -52,6 +58,8 @@ export default function Login({ onLogin }) {
                 <button>Login</button>
             </form>
 
+            <button type="button" onClick={() => { setSuccess(""); setRegistering(true); }}>Create account</button>
+            {success && <p role="status">{success}</p>}
             {error && <p role="alert">{error}</p>}
         </main>
     );

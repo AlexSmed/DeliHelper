@@ -19,7 +19,8 @@ public class JwtMiddleware {
             String path = ctx.path();
 
             // Public routes
-            if (path.equals("/api/auth/login")
+            if (ctx.method().name().equals("OPTIONS") || path.equals("/api/auth/register")
+                    || path.equals("/api/auth/login")
                     || path.equals("/api/auth/healthcheck")) {
                 return;
             }

@@ -2,26 +2,22 @@ package app.entities;
 
 import jakarta.persistence.*;
 
-import java.util.ArrayList;
-import java.util.List;
-
 @Entity
+@Table(name = "store")
 public class Store {
 
     @Id
     @Column(name = "store_id")
-    private int  store_id;
+    private int store_id;
 
-    @OneToMany(mappedBy = "store", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Employee> employees = new ArrayList<>();
+    public Store() {
+    }
 
-    @OneToMany(mappedBy = "store", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Products> products = new ArrayList<>();
+    public int getStore_id() {
+        return store_id;
+    }
 
-    @OneToMany(mappedBy = "store", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Routines> routines = new ArrayList<>();
-
-    @OneToMany(mappedBy = "store", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Bulletin> bulletins = new ArrayList<>();
-
+    public void setStore_id(int store_id) {
+        this.store_id = store_id;
+    }
 }
