@@ -857,3 +857,5 @@ textarea {
 .routine-checklist label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
 .routine-checklist input[type=checkbox] { width: 18px; height: 18px; flex: 0 0 18px; accent-color: #315e42; }
 .routine-checklist .task-done span { text-decoration: line-through; opacity: .65; }
+
+.routine-checklist .routine-subtitle { margin: 12px 0 2px; padding: 8px 10px; background: #eaf3eb; color: #315e42; border-radius: 6px; font-size: 1rem; }

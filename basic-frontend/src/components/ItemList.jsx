@@ -8,7 +8,8 @@ export default function ItemList({
     page,
     search,
     selectedCategory = "",
-    onSelect
+    onSelect,
+    onEditRoutine
 }) {
     const filteredItems = items.filter(item => {
 
@@ -97,6 +98,10 @@ export default function ItemList({
                             </div>
 
                             {page === "Routines" ? <RoutineChecklist key={`${item.id}:${item.description}`} routine={item} /> : <p>{item.description}</p>}
+
+                            {page === "Routines" && onEditRoutine && (
+                                <button type="button" onClick={() => onEditRoutine(item)}>Edit routine</button>
+                            )}
 
                             {page === "Bulletins" && (
                                 <small>{item.date}</small>

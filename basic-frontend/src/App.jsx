@@ -152,7 +152,8 @@ export default function App() {
                 ? "/api/routines"
                 : "/api/bulletins";
 
-            await request(endpoint, token, "POST", body);
+            await request(selected ? `${endpoint}/${selected.id}` : endpoint, token, selected ? "PUT" : "POST", body);
+            setSelected(null);
 
             setEditing(false);
 
@@ -208,11 +209,12 @@ export default function App() {
         if (editing && page !== "Recipes") {
             return (
                 <AnnouncementForm
-                    key={page}
+                    key={`${page}:${selected?.id ?? "new"}`}
+                    announcement={selected}
                     page={page}
                     storeId={user.store_id}
                     onSave={saveAnnouncement}
-                    onCancel={() => setEditing(false)}
+                    onCancel={() => { setEditing(false); setSelected(null); }}
                 />
             );
         }
@@ -232,7 +234,7 @@ export default function App() {
 
 
         // View recipe details
-        if (selected) {
+        if (selected && page === "Recipes") {
             return (
                 <RecipeDetails
                     product={selected}
@@ -269,7 +271,7 @@ export default function App() {
                     />
 
                     {admin && (
-                        <button onClick={() => setEditing(true)}>
+                        <button onClick={() => { setSelected(null); setEditing(true); }}>
                             {addButtonText}
                         </button>
                     )}
@@ -304,6 +306,7 @@ export default function App() {
                                 search={search}
                                 selectedCategory={selectedCategory}
                                 onSelect={setSelected}
+                                onEditRoutine={admin ? item => { setSelected(item); setEditing(true); } : undefined}
                             />
                         )}
 

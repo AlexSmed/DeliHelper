@@ -2,12 +2,12 @@ import React, { useState } from "react";
 
 import ImageUpload from "./ImageUpload.jsx";
 
-export default function AnnouncementForm({ page, storeId, onSave, onCancel }) {
+export default function AnnouncementForm({ page, storeId, onSave, onCancel, announcement }) {
     const bulletin = page === "Bulletins";
-    const [title, setTitle] = useState("");
-    const [description, setDescription] = useState("");
-    const [picture, setPicture] = useState("");
-    const [date, setDate] = useState("");
+    const [title, setTitle] = useState(announcement?.title || "");
+    const [description, setDescription] = useState(announcement?.description || "");
+    const [picture, setPicture] = useState(announcement?.picture || "");
+    const [date, setDate] = useState(announcement?.date || "");
     const [imageBusy, setImageBusy] = useState(false);
     const [saving, setSaving] = useState(false);
 
@@ -29,7 +29,7 @@ export default function AnnouncementForm({ page, storeId, onSave, onCancel }) {
 
     return (
         <form className="recipe-form" onSubmit={submit}>
-            <h2>{bulletin ? "Add bulletin" : "Add routine"}</h2>
+            <h2>{`${announcement ? "Edit" : "Add"} ${bulletin ? "bulletin" : "routine"}`}</h2>
             <label>
                 Title
                 <input value={title} maxLength={100} required
@@ -37,9 +37,10 @@ export default function AnnouncementForm({ page, storeId, onSave, onCancel }) {
             </label>
             <label>
                 {bulletin ? "Description" : "Tasks (one per line)"}
-                <textarea placeholder={bulletin ? "" : "Clean counter\nCheck temperatures\nRefill products"} rows="5" value={description} maxLength={10000}
+                <textarea placeholder={bulletin ? "" : "## 07:00 - Opening\nClean counter\nCheck temperatures\n\n## 12:00 - Midday\nRefill products"} rows="5" value={description} maxLength={10000}
                     onChange={event => setDescription(event.target.value)} />
             </label>
+            {!bulletin && <small>Start a subtitle with ## followed by a space, e.g. ## 07:00 - Opening. Enter each task on its own line.</small>}
             {bulletin && (
                 <>
                     <label>
