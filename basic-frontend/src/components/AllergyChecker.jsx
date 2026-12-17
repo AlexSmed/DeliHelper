@@ -88,7 +88,7 @@ export default function AllergyChecker({ token }) {
     return (
         <section className="allergy-checker">
 
-            <h2>Allergitjek</h2>
+            <h2>Allergi Tjek</h2>
 
             <p>
                 Tag eller upload et billede af ingredienslisten
