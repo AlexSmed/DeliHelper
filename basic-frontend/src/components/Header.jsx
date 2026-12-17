@@ -5,7 +5,7 @@ export default function Header({ page, username, onNavigate, onLogout }) {
         { name: "Recipes", label: "Opskrifter", icon: "🥗" },
         { name: "Routines", label: "Rutiner", icon: "☷" },
         { name: "Bulletins", label: "Opslagstavle", icon: "▤" },
-        { name: "Allergy Checker", label: "Allergitjek", icon: "⚠" }
+        { name: "Allergy Checker", label: "Allergi tjek", icon: "⚠" }
     ];
 
     return (
