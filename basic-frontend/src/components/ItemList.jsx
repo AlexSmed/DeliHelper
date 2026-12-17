@@ -17,7 +17,7 @@ export default function ItemList({
             item.name,
             item.title,
             item.category,
-            item.plu
+            item.plu,
         ].join(" ").toLowerCase();
 
         const matchesSearch = searchableText.includes(
@@ -66,6 +66,8 @@ export default function ItemList({
                                 <h2>{item.name}</h2>
 
                                 <p>PLU: {item.plu}</p>
+
+                                <p>Ingredient {item.ingredients}</p>
 
                                 <div className="product-footer">
                                     <strong>{item.price}</strong>
