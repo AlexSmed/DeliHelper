@@ -12,7 +12,7 @@ import AllergyChecker from "./components/AllergyChecker.jsx";
 import ProductCategorySidebar from "./components/ProductCategorySidebar.jsx";
 
 
-const pageLabels = { Recipes: "Opskrifter", Routines: "Rutiner", Bulletins: "Opslagstavle", "Allergy Checker": "Allergitjek" };
+const pageLabels = { Recipes: "Opskrifter", Routines: "Rutiner", Bulletins: "Opslagstavle", "Allergy Checker": "Allergi tjek" };
 
 // Main application
 export default function App() {
