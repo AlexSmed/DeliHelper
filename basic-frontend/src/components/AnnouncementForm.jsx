@@ -29,34 +29,34 @@ export default function AnnouncementForm({ page, storeId, onSave, onCancel, anno
 
     return (
         <form className="recipe-form" onSubmit={submit}>
-            <h2>{`${announcement ? "Edit" : "Add"} ${bulletin ? "bulletin" : "routine"}`}</h2>
+            <h2>{`${announcement ? "Rediger" : "Tilføj"} ${bulletin ? "opslag" : "rutine"}`}</h2>
             <label>
-                Title
+                Titel
                 <input value={title} maxLength={100} required
                     onChange={event => setTitle(event.target.value)} />
             </label>
             <label>
-                {bulletin ? "Description" : "Tasks (one per line)"}
-                <textarea placeholder={bulletin ? "" : "## 07:00 - Opening\nClean counter\nCheck temperatures\n\n## 12:00 - Midday\nRefill products"} rows="5" value={description} maxLength={10000}
+                {bulletin ? "Beskrivelse" : "Opgaver (én pr. linje)"}
+                <textarea placeholder={bulletin ? "" : "## 07:00 - Åbning\nRengør disken\nKontrollér temperaturer\n\n## 12:00 - Middag\nFyld varer op"} rows="5" value={description} maxLength={10000}
                     onChange={event => setDescription(event.target.value)} />
             </label>
-            {!bulletin && <small>Start a subtitle with ## followed by a space, e.g. ## 07:00 - Opening. Enter each task on its own line.</small>}
+            {!bulletin && <small>Start en underoverskrift med ## efterfulgt af et mellemrum, f.eks. ## 07:00 - Åbning. Skriv hver opgave på sin egen linje.</small>}
             {bulletin && (
                 <>
                     <label>
-                        Picture
+                        Billede
                         <ImageUpload value={picture} onChange={setPicture} onBusy={setImageBusy} />
                     </label>
                     <label>
-                        Date
+                        Dato
                         <input type="date" value={date}
                             onChange={event => setDate(event.target.value)} />
                     </label>
                 </>
             )}
             <div className="actions">
-                <button disabled={saving || imageBusy || !title.trim()}>{saving ? "Saving..." : "Save"}</button>
-                <button type="button" disabled={saving} onClick={onCancel}>Cancel</button>
+                <button disabled={saving || imageBusy || !title.trim()}>{saving ? "Gemmer..." : "Gem"}</button>
+                <button type="button" disabled={saving} onClick={onCancel}>Annuller</button>
             </div>
         </form>
     );

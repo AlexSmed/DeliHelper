@@ -22,7 +22,7 @@ export async function request(path, token, method = "GET", body) {
     } catch {}
 
     throw new Error(
-        message || `Request failed (${response.status})`
+        message || `Anmodningen mislykkedes (${response.status})`
     );
   }
 

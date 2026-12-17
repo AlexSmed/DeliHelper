@@ -33,7 +33,7 @@ export default function ItemList({
     });
 
     if (filteredItems.length === 0) {
-        return <p>No matching {page.toLowerCase()} found.</p>;
+        return <p>{page === "Recipes" ? "Ingen opskrifter fundet." : page === "Routines" ? "Ingen rutiner fundet." : "Ingen opslag fundet."}</p>;
     }
 
     return (
@@ -67,13 +67,13 @@ export default function ItemList({
 
                                 <p>PLU: {item.plu}</p>
 
-                                <p>Ingredient {item.ingredients}</p>
+                                <p>Ingredienser: {item.ingredients}</p>
 
                                 <div className="product-footer">
                                     <strong>{item.price}</strong>
 
                                     <button onClick={() => onSelect(item)}>
-                                        Recipe details ↗
+                                        Se opskrift ↗
                                     </button>
                                 </div>
                             </div>
@@ -102,7 +102,7 @@ export default function ItemList({
                             {page === "Routines" ? <RoutineChecklist key={`${item.id}:${item.description}`} routine={item} /> : <p>{item.description}</p>}
 
                             {page === "Routines" && onEditRoutine && (
-                                <button type="button" onClick={() => onEditRoutine(item)}>Edit routine</button>
+                                <button type="button" onClick={() => onEditRoutine(item)}>Rediger rutine</button>
                             )}
 
                             {page === "Bulletins" && (

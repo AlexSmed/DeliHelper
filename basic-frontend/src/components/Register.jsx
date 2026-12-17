@@ -13,7 +13,7 @@ export default function Register({ onBack, onCreated }) {
         setError("");
         const id = Number(storeId);
         if (!Number.isInteger(id) || id <= 0 || id > 2147483647) {
-            setError("Enter a valid store ID");
+            setError("Indtast et gyldigt butiks-ID");
             return;
         }
         setLoading(true);
@@ -33,15 +33,15 @@ export default function Register({ onBack, onCreated }) {
         <main className="login-card">
             <div className="brand-mark">D</div>
             <h1>DeliHelper</h1>
-            <h2>Create account</h2>
+            <h2>Opret konto</h2>
             <form onSubmit={submit}>
-                <label>Username<input autoComplete="username" required maxLength={100} value={username} onChange={e => setUsername(e.target.value)} /></label>
-                <label>Password<input type="password" autoComplete="new-password" required minLength={8} value={password} onChange={e => setPassword(e.target.value)} /></label>
-                <label>Store ID<input type="number" min="1" max="2147483647" step="1" required value={storeId} onChange={e => setStoreId(e.target.value)} /></label>
-                <button disabled={loading}>{loading ? "Creating..." : "Create account"}</button>
+                <label>Brugernavn<input autoComplete="username" required maxLength={100} value={username} onChange={e => setUsername(e.target.value)} /></label>
+                <label>Adgangskode<input type="password" autoComplete="new-password" required minLength={8} value={password} onChange={e => setPassword(e.target.value)} /></label>
+                <label>Butiks-ID<input type="number" min="1" max="2147483647" step="1" required value={storeId} onChange={e => setStoreId(e.target.value)} /></label>
+                <button disabled={loading}>{loading ? "Opretter..." : "Opret konto"}</button>
             </form>
             {error && <p role="alert">{error}</p>}
-            <button type="button" disabled={loading} onClick={onBack}>Back to login</button>
+            <button type="button" disabled={loading} onClick={onBack}>Tilbage til login</button>
         </main>
     );
 }

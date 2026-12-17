@@ -11,8 +11,8 @@ export default function RoutineChecklist({ routine }) {
     const [checked, setChecked] = useState({});
     const count = tasks.filter(task => checked[task.id]).length;
     return <div className="routine-checklist">
-        <p>{count} / {tasks.length} completed</p>
-        {tasks.length > 0 && <progress value={count} max={tasks.length} aria-label="Routine progress" />}
+        <p>{count} / {tasks.length} udført</p>
+        {tasks.length > 0 && <progress value={count} max={tasks.length} aria-label="Status for rutinen" />}
         {rows.map(row => row.heading ? <h3 key={row.id} className="routine-subtitle">{row.text}</h3> :
             <label key={row.id} className={checked[row.id] ? "task-done" : ""}>
                 <input type="checkbox" checked={!!checked[row.id]} onChange={event => {
@@ -21,7 +21,7 @@ export default function RoutineChecklist({ routine }) {
                 }} />
                 <span>{row.text}</span>
             </label>)}
-        {!tasks.length && <p>No tasks added.</p>}
-        {tasks.length > 0 && <button type="button" onClick={() => setChecked({})}>Reset checklist</button>}
+        {!tasks.length && <p>Ingen opgaver tilføjet.</p>}
+        {tasks.length > 0 && <button type="button" onClick={() => setChecked({})}>Nulstil tjekliste</button>}
     </div>;
 }

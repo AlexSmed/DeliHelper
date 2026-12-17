@@ -9,7 +9,7 @@ export default function ImageUpload({ value, onChange, onBusy }) {
         if (!file) return;
         setError("");
         if (! ["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 500000) {
-            setError("Choose a JPG, PNG or WebP image up to 500 KB.");
+            setError("Vælg et JPG-, PNG- eller WebP-billede på højst 500 KB.");
             return;
         }
         setBusy(true); onBusy(true);
@@ -21,13 +21,13 @@ export default function ImageUpload({ value, onChange, onBusy }) {
                 reader.readAsDataURL(file);
             });
             onChange(data);
-        } catch { setError("Could not read the image."); }
+        } catch { setError("Billedet kunne ikke læses."); }
         finally { setBusy(false); onBusy(false); }
     }
     return <div className="image-upload">
-        <input aria-label="Upload picture" type="file" accept="image/jpeg,image/png,image/webp" onChange={select} disabled={busy} />
-        <small>JPG, PNG or WebP, maximum 500 KB</small>
+        <input aria-label="Upload billede" type="file" accept="image/jpeg,image/png,image/webp" onChange={select} disabled={busy} />
+        <small>JPG, PNG eller WebP, højst 500 KB</small>
         {error && <p role="alert">{error}</p>}
-        {value && <><img src={value} alt="Picture preview" /><button type="button" disabled={busy} onClick={() => onChange("")}>Remove picture</button></>}
+        {value && <><img src={value} alt="Forhåndsvisning af billede" /><button type="button" disabled={busy} onClick={() => onChange("")}>Fjern billede</button></>}
     </div>;
 }

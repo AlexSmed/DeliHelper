@@ -40,7 +40,7 @@ export default function AllergyChecker({ token }) {
     // Send image to Java backend
     async function checkAllergies() {
         if (!image) {
-            setError("Please select an image first.");
+            setError("Vælg først et billede.");
             return;
         }
 
@@ -63,7 +63,7 @@ export default function AllergyChecker({ token }) {
 
             if (!response.ok) {
                 throw new Error(
-                    `Failed to analyze image (${response.status})`
+                    `Billedet kunne ikke analyseres (${response.status})`
                 );
             }
 
@@ -88,17 +88,17 @@ export default function AllergyChecker({ token }) {
     return (
         <section className="allergy-checker">
 
-            <h2>Allergy Checker</h2>
+            <h2>Allergitjek</h2>
 
             <p>
-                Take or upload a picture of the ingredient label
-                to check for potential allergens.
+                Tag eller upload et billede af ingredienslisten
+                for at undersøge mulige allergener.
             </p>
 
             <div className="actions">
 
                 <label>
-                    Take a picture
+                    Tag et billede
 
                     <input
                         type="file"
@@ -110,7 +110,7 @@ export default function AllergyChecker({ token }) {
                 </label>
 
                 <label>
-                    Upload a picture
+                    Upload et billede
 
                     <input
                         type="file"
@@ -126,7 +126,7 @@ export default function AllergyChecker({ token }) {
                 <div className="image-preview">
                     <img
                         src={preview}
-                        alt="Selected ingredient label"
+                        alt="Valgt ingrediensliste"
                     />
                 </div>
             )}
@@ -137,14 +137,14 @@ export default function AllergyChecker({ token }) {
                     onClick={checkAllergies}
                     disabled={!image || loading}
                 >
-                    {loading ? "Analyzing..." : "Check allergens"}
+                    {loading ? "Analyserer..." : "Tjek allergener"}
                 </button>
 
                 <button
                     onClick={reset}
                     disabled={loading}
                 >
-                    Clear
+                    Ryd
                 </button>
 
             </div>
@@ -156,20 +156,20 @@ export default function AllergyChecker({ token }) {
             {result && (
                 <div className="allergy-result">
 
-                    <h2>Analysis result</h2>
+                    <h2>Analyseresultat</h2>
 
                     {result.containsAllergen ? (
                         <p className="allergen-warning">
-                            Potential allergens detected!
+                            Mulige allergener fundet!
                         </p>
                     ) : (
                         <p>
-                            No targeted allergens identified.
-                            This does not mean the product is safe.
+                            Ingen af de undersøgte allergener blev fundet.
+                            Det betyder ikke, at produktet er sikkert.
                         </p>
                     )}
 
-                    <h3>Found allergens</h3>
+                    <h3>Fundne allergener</h3>
 
                     <ul>
                         {result.foundAllergens?.map(allergen => (
@@ -179,7 +179,7 @@ export default function AllergyChecker({ token }) {
                         ))}
                     </ul>
 
-                    <h3>Explanation</h3>
+                    <h3>Forklaring</h3>
 
                     <p>{result.reason}</p>
 
@@ -187,8 +187,8 @@ export default function AllergyChecker({ token }) {
             )}
 
             <p>
-                Always verify the original ingredient label
-                and cross-contamination information.
+                Kontrollér altid den originale ingrediensliste
+                og oplysninger om krydskontaminering.
             </p>
 
         </section>

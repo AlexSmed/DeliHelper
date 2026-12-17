@@ -27,17 +27,17 @@ export default function Login({ onLogin }) {
         }
     }
 
-    if (registering) return <Register onBack={() => setRegistering(false)} onCreated={() => { setRegistering(false); setError(""); setSuccess("Account created. You can now log in."); }} />;
+    if (registering) return <Register onBack={() => setRegistering(false)} onCreated={() => { setRegistering(false); setError(""); setSuccess("Kontoen er oprettet. Du kan nu logge ind."); }} />;
 
     return (
         <main className="login-card">
             <div className="brand-mark">D</div>
             <h1>DeliHelper</h1>
-            <h2>Login</h2>
+            <h2>Log ind</h2>
 
             <form onSubmit={submit}>
                 <label>
-                    Username
+                    Brugernavn
                     <input
                         value={username}
                         onChange={event => setUsername(event.target.value)}
@@ -46,7 +46,7 @@ export default function Login({ onLogin }) {
                 </label>
 
                 <label>
-                    Password
+                    Adgangskode
                     <input
                         type="password"
                         value={password}
@@ -55,10 +55,10 @@ export default function Login({ onLogin }) {
                     />
                 </label>
 
-                <button>Login</button>
+                <button>Log ind</button>
             </form>
 
-            <button type="button" onClick={() => { setSuccess(""); setRegistering(true); }}>Create account</button>
+            <button type="button" onClick={() => { setSuccess(""); setRegistering(true); }}>Opret konto</button>
             {success && <p role="status">{success}</p>}
             {error && <p role="alert">{error}</p>}
         </main>

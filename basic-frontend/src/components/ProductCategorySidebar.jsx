@@ -9,13 +9,13 @@ export default function ProductCategorySidebar({
 
     return (
         <aside className="category-sidebar">
-            <h3>Product categories</h3>
+            <h3>Opskriftskategorier</h3>
 
             <button
                 className={selectedCategory === "" ? "selected" : ""}
                 onClick={() => setSelectedCategory("")}
             >
-                All products
+                Alle opskrifter
             </button>
 
             {categories.map(category => (

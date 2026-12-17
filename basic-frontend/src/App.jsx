@@ -12,6 +12,8 @@ import AllergyChecker from "./components/AllergyChecker.jsx";
 import ProductCategorySidebar from "./components/ProductCategorySidebar.jsx";
 
 
+const pageLabels = { Recipes: "Opskrifter", Routines: "Rutiner", Bulletins: "Opslagstavle", "Allergy Checker": "Allergitjek" };
+
 // Main application
 export default function App() {
 
@@ -144,7 +146,7 @@ export default function App() {
                 !Number.isInteger(body.store_id)
             ) {
                 throw new Error(
-                    "Missing store ID. Please log in again."
+                    "Butiks-ID mangler. Log ind igen."
                 );
             }
 
@@ -167,7 +169,7 @@ export default function App() {
 
     // Delete a recipe
     async function remove() {
-        if (!window.confirm("Delete this recipe?")) {
+        if (!window.confirm("Vil du slette denne opskrift?")) {
             return;
         }
 
@@ -205,7 +207,7 @@ export default function App() {
         }
 
 
-        // Add routine or bulletin
+        // Tilføj rutine or bulletin
         if (editing && page !== "Recipes") {
             return (
                 <AnnouncementForm
@@ -248,12 +250,12 @@ export default function App() {
 
 
         // Determine the add button text
-        let addButtonText = "Add recipe";
+        let addButtonText = "Tilføj opskrift";
 
         if (page === "Routines") {
-            addButtonText = "Add routine";
+            addButtonText = "Tilføj rutine";
         } else if (page === "Bulletins") {
-            addButtonText = "Add bulletin";
+            addButtonText = "Tilføj opslag";
         }
 
 
@@ -264,8 +266,8 @@ export default function App() {
                 <div className="actions">
 
                     <input
-                        aria-label="Search"
-                        placeholder={`Search ${page.toLowerCase()}`}
+                        aria-label="Søg"
+                        placeholder={`Søg i ${pageLabels[page].toLowerCase()}`}
                         value={search}
                         onChange={event => setSearch(event.target.value)}
                     />
@@ -277,7 +279,7 @@ export default function App() {
                     )}
 
                     <button onClick={load}>
-                        Refresh
+                        Opdater
                     </button>
 
                 </div>
@@ -335,10 +337,10 @@ export default function App() {
 
                     <div>
                         <p className="eyebrow">
-                            DELI WORKSPACE
+                            DELIKATESSENS ARBEJDSOMRÅDE
                         </p>
 
-                        <h1>{page}</h1>
+                        <h1>{pageLabels[page]}</h1>
                     </div>
 
                     <div className="avatar">
@@ -355,7 +357,7 @@ export default function App() {
                     )}
 
                     {loading && (
-                        <p>Loading...</p>
+                        <p>Indlæser...</p>
                     )}
 
                     {renderContent()}

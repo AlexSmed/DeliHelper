@@ -4,7 +4,7 @@ import { fields } from "../recipeFields.js";
 export default function RecipeDetails({ product, admin, onBack, onEdit, onDelete }) {
     return (
         <section className="recipe-details">
-            <button onClick={onBack}>Back</button>
+            <button onClick={onBack}>Tilbage</button>
 
             <h2>{product.name}</h2>
 
@@ -28,8 +28,8 @@ export default function RecipeDetails({ product, admin, onBack, onEdit, onDelete
 
             {admin && (
                 <div className="actions">
-                    <button onClick={onEdit}>Edit</button>
-                    <button onClick={onDelete}>Delete</button>
+                    <button onClick={onEdit}>Rediger</button>
+                    <button onClick={onDelete}>Slet</button>
                 </div>
             )}
         </section>

@@ -1,11 +1,11 @@
 export const fields = [
-    ["name", "Product name"],
-    ["category", "Category"],
-    ["picture", "Picture"],
-    ["price", "Price"],
-    ["plu", "PLU number"],
-    ["lastUse", "Last use"],
-    ["ingredients", "Ingredients"],
-    ["recipe", "Preparation instructions"],
-    ["allergies", "Allergens"]
+    ["name", "Opskriftens navn"],
+    ["category", "Kategori"],
+    ["picture", "Billede"],
+    ["price", "Pris"],
+    ["plu", "PLU-nummer"],
+    ["lastUse", "Sidste anvendelse"],
+    ["ingredients", "Ingredienser"],
+    ["recipe", "Fremgangsmåde"],
+    ["allergies", "Allergener"]
 ];

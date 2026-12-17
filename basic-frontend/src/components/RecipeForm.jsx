@@ -33,7 +33,7 @@ export default function RecipeForm({ product, storeId, onSave, onCancel }) {
 
     return (
         <form className="recipe-form" onSubmit={handleSubmit}>
-            <h2>{product ? "Edit recipe" : "Add recipe"}</h2>
+            <h2>{product ? "Rediger opskrift" : "Tilføj opskrift"}</h2>
 
             {fields.map(([key, label]) => {
                 const isTextarea = [
@@ -70,10 +70,10 @@ export default function RecipeForm({ product, storeId, onSave, onCancel }) {
             })}
 
             <div className="actions">
-                <button disabled={imageBusy}>Save</button>
+                <button disabled={imageBusy}>Gem</button>
 
                 <button type="button" onClick={onCancel}>
-                    Cancel
+                    Annuller
                 </button>
             </div>
         </form>
