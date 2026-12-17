@@ -1,7 +1,7 @@
 export const fields = [
     ["name", "Product name"],
     ["category", "Category"],
-    ["picture", "Picture URL"],
+    ["picture", "Picture"],
     ["price", "Price"],
     ["plu", "PLU number"],
     ["lastUse", "Last use"],

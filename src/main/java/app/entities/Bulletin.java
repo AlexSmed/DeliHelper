@@ -19,7 +19,7 @@ public class Bulletin {
     @Column(name = "title", length = 100, nullable = false)
     private String title;
 
-    @Column(name = "picture", length = 300)
+    @Column(name = "picture", columnDefinition = "TEXT")
     private String picture;
 
     @Column(name = "description", length = 10000)

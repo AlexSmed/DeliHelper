@@ -849,3 +849,11 @@ textarea {
         padding: 18px;
     }
 }
+
+.image-upload { display: grid; gap: 10px; padding: 14px; border: 2px dashed #b5cbbb; border-radius: 10px; }
+.image-upload img { max-width: 100%; max-height: 220px; object-fit: contain; }
+.routine-checklist { display: grid; gap: 10px; }
+.routine-checklist progress { width: 100%; accent-color: #315e42; }
+.routine-checklist label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+.routine-checklist input[type=checkbox] { width: 18px; height: 18px; flex: 0 0 18px; accent-color: #315e42; }
+.routine-checklist .task-done span { text-decoration: line-through; opacity: .65; }

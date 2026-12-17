@@ -16,7 +16,7 @@ public class Products {
     @Column(name = "name", length = 100)
     private String name;
 
-    @Column(name = "picture", length = 300)
+    @Column(name = "picture", columnDefinition = "TEXT")
     private String pictrure;
 
     @Column(name = "price")

@@ -81,6 +81,7 @@ public class BulletinApi {
                     ctx.bodyAsClass(Bulletin.class);
 
             existingBulletin.setTitle(updatedBulletin.getTitle());
+            existingBulletin.setPicture(updatedBulletin.getPicture());
             existingBulletin.setDescription(
                     updatedBulletin.getDescription());
 

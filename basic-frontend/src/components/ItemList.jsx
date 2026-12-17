@@ -1,6 +1,8 @@
 
 import React from "react";
 
+import RoutineChecklist from "./RoutineChecklist.jsx";
+
 export default function ItemList({
     items,
     page,
@@ -94,7 +96,7 @@ export default function ItemList({
                                 <h2>{item.title || item.name}</h2>
                             </div>
 
-                            <p>{item.description}</p>
+                            {page === "Routines" ? <RoutineChecklist key={`${item.id}:${item.description}`} routine={item} /> : <p>{item.description}</p>}
 
                             {page === "Bulletins" && (
                                 <small>{item.date}</small>

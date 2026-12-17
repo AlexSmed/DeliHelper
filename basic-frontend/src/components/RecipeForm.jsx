@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import ImageUpload from "./ImageUpload.jsx";
 import { fields } from "../recipeFields.js";
 
 export default function RecipeForm({ product, storeId, onSave, onCancel }) {
@@ -7,6 +8,8 @@ export default function RecipeForm({ product, storeId, onSave, onCancel }) {
             fields.map(([key]) => [key, product?.[key] ?? ""])
         )
     );
+
+    const [imageBusy, setImageBusy] = useState(false);
 
     function handleChange(key, value) {
         setForm(previous => ({
@@ -17,6 +20,7 @@ export default function RecipeForm({ product, storeId, onSave, onCancel }) {
 
     function handleSubmit(event) {
         event.preventDefault();
+        if (imageBusy) return;
 
         const body = {
             ...form,
@@ -42,7 +46,9 @@ export default function RecipeForm({ product, storeId, onSave, onCancel }) {
                     <label key={key}>
                         {label}
 
-                        {isTextarea ? (
+                        {key === "picture" ? (
+                            <ImageUpload value={form.picture} onChange={value => handleChange("picture", value)} onBusy={setImageBusy} />
+                        ) : isTextarea ? (
                             <textarea
                                 rows="4"
                                 value={form[key]}
@@ -64,7 +70,7 @@ export default function RecipeForm({ product, storeId, onSave, onCancel }) {
             })}
 
             <div className="actions">
-                <button>Save</button>
+                <button disabled={imageBusy}>Save</button>
 
                 <button type="button" onClick={onCancel}>
                     Cancel
